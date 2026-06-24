@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Токио – Моят любим град</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0e15;
+    --bg2: #12131f;
+    --card: #1a1b2e;
+    --pink: #ff007f;
+    --cyan: #00f0ff;
+    --green: #00ff88;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(13,14,21,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,240,255,0.15);
+  }
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2.2rem;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .btn-pink {
+    background: var(--pink);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255,0,127,0.4);
+  }
+  .btn-pink:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(255,0,127,0.7);
+  }
+  .btn-pink:active { transform: scale(0.97) translateY(2px); }
+
+  .btn-cyan {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    box-shadow: 0 0 10px rgba(0,240,255,0.2);
+  }
+  .btn-cyan:hover {
+    transform: scale(1.05);
+    background: rgba(0,240,255,0.08);
+    box-shadow: 0 0 30px rgba(0,240,255,0.5);
+  }
+  .btn-cyan:active { transform: scale(0.97) translateY(2px); }
+
+  /* ── FADE-IN ON SCROLL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ══════════════════════════════════
+     SECTION 1 – HERO
+  ══════════════════════════════════ */
+  #home {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.35) saturate(1.2);
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(13,14,21,0.3) 0%,
+      rgba(13,14,21,0.1) 40%,
+      rgba(13,14,21,0.9) 100%
+    );
+  }
+  /* Floating kanji strip */
+  .kanji-strip {
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    opacity: 0.18;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.6rem;
+    color: var(--cyan);
+    animation: floatKanji 8s ease-in-out infinite;
+  }
+  @keyframes floatKanji {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    50% { transform: translateY(-52%) translateX(-4px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 2rem;
+  }
+  .hero-eyebrow {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 5px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+  }
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .hero-title .line1 {
+    display: block;
+    color: #fff;
+  }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /* Glitch effect */
+  .hero-title::before,
+  .hero-title::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: inherit;
+    line-height: 1.1;
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: initial;
+  }
+  .hero-title::before {
+    color: var(--pink);
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+    animation: glitch1 4s infinite 1s;
+    left: -2px;
+  }
+  .hero-title::after {
+    color: var(--cyan);
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+    animation: glitch2 4s infinite 1s;
+    left: 2px;
+  }
+  @keyframes glitch1 {
+    0%, 90%, 100% { transform: translateX(0); opacity: 0; }
+    92% { transform: translateX(-3px); opacity: 0.8; }
+    94% { transform: translateX(3px); opacity: 0.8; }
+    96% { transform: translateX(0); opacity: 0; }
+  }
+  @keyframes glitch2 {
+    0%, 90%, 100% { transform: translateX(0); opacity: 0; }
+    93% { transform: translateX(3px); opacity: 0.7; }
+    95% { transform: translateX(-3px); opacity: 0.7; }
+    97% { transform: translateX(0); opacity: 0; }
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(232,232,240,0.8);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Scanline ambient */
+  .scanline {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ══════════════════════════════════
+     SECTION WRAPPER
+  ══════════════════════════════════ */
+  section { padding: 6rem 2rem; }
+  .section-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    color: var(--pink);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  .section-title span {
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .section-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    margin-bottom: 3rem;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* ══════════════════════════════════
+     SECTION 2 – ATTRACTIONS
+  ══════════════════════════════════ */
+  #attractions { background: var(--bg); }
+
+  .theme-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    padding: 0.35rem 1rem;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .theme-modern { color: var(--cyan); border: 1px solid rgba(0,240,255,0.4); }
+  .theme-traditional { color: var(--pink); border: 1px solid rgba(255,0,127,0.4); }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 50px rgba(0,240,255,0.12);
+  }
+  .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(1.1);
+  }
+  .card-body { padding: 1.4rem 1.5rem 1.8rem; }
+  .card-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+  .card-text {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+  }
+
+  /* ══════════════════════════════════
+     SECTION 3 – CULTURE & FOOD
+  ══════════════════════════════════ */
+  #culture { background: var(--bg2); }
+
+  .culture-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  @media (max-width: 768px) {
+    .culture-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-links { display: none; }
+    .kanji-strip { display: none; }
+  }
+
+  .food-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .food-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(255,0,127,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .food-img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px rgba(255,0,127,0.35);
+  }
+  .sub-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.8rem;
+  }
+  .sub-title span { color: var(--pink); }
+  .sub-text {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  #lunch-result {
+    margin-top: 1rem;
+    min-height: 2.5rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  #lunch-result.show { opacity: 1; }
+
+  .pop-imgs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .pop-img {
+    width: calc(50% - 0.5rem);
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(0,240,255,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .pop-img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px rgba(0,240,255,0.35);
+  }
+
+  /* ══════════════════════════════════
+     SECTION 4 – CONTACT
+  ══════════════════════════════════ */
+  #contact { background: var(--bg); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  @media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  .contact-info p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .contact-info .highlight { color: var(--cyan); }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    font-family: 'Orbitron', sans-serif;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0,240,255,0.12);
+  }
+  .form-group textarea { min-height: 130px; }
+
+  #send-btn {
+    width: 100%;
+    transition: background 0.4s, box-shadow 0.4s, transform 0.2s;
+  }
+  #send-btn.sent {
+    background: var(--green) !important;
+    box-shadow: 0 0 30px rgba(0,255,136,0.5) !important;
+    color: #000;
+  }
+  .success-msg {
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    color: var(--green);
+    display: none;
+  }
+  .success-msg.show { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    letter-spacing: 1px;
+  }
+  .social-links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
+  .social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: border-color 0.3s, color 0.3s, box-shadow 0.3s, transform 0.2s;
+  }
+  .social-link:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: 0 0 20px rgba(0,240,255,0.3);
+    transform: scale(1.1);
+  }
+  .footer-copy { font-size: 0.75rem; color: rgba(136,136,170,0.5); }
+
+  /* ── NEON BORDER ACCENT ON CARDS ── */
+  .card-modern { border-top: 2px solid var(--cyan); }
+  .card-traditional { border-top: 2px solid var(--pink); }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-logo">東京</div>
+  <ul class="nav-links">
+    <li><a href="#home">Начало</a></li>
+    <li><a href="#attractions">Забележителности</a></li>
+    <li><a href="#culture">Култура</a></li>
+    <li><a href="#contact">Контакти</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ SECTION 1 – HERO ═══ -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="scanline"></div>
+  <div class="kanji-strip" aria-hidden="true">
+    <span>東</span><span>京</span><span>都</span><span>夜</span>
+    <span>光</span><span>未</span><span>来</span><span>夢</span>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">// 日本 · 東京都 · 2025</p>
+    <h1 class="hero-title" data-text="Токио: Където бъдещето среща миналото">
+      <span class="line1">Токио:</span>
+      <span class="line2">Където бъдещето среща миналото</span>
+    </h1>
+    <p class="hero-desc">
+      Токио е метрополис, в който 37 милиона души живеят между неонови небостъргачи и хилядолетни храмове. Тук автоматите продават кафе на всеки ъгъл, а на метри от тях монаси четат сутрешна молитва. Магията на Токио е в тази невъзможна хармония – едновременно древен и от бъдещето.
+    </p>
+    <button class="btn btn-pink" onclick="document.getElementById('attractions').scrollIntoView({behavior:'smooth'})">
+      ⚡ Впусни се в приключението
+    </button>
+  </div>
+</section>
+
+<!-- ═══ SECTION 2 – ATTRACTIONS ═══ -->
+<section id="attractions">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">// 観光スポット</p>
+      <h2 class="section-title">Топ <span>Забележителности</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- Modern Tokyo -->
+    <div class="reveal">
+      <span class="theme-label theme-modern">⚡ Модерно Токио</span>
+    </div>
+    <div class="cards-grid">
+      <div class="card card-modern reveal">
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=600&q=80"
+          alt="Шибуя кръстовище" loading="lazy">
+        <div class="card-body">
+          <h3 class="card-title">Шибуя</h3>
+          <p class="card-text">Най-оживеното кръстовище в света – всеки път при зелена светлина хиляди хора пресичат едновременно в пет посоки. Денем е хаос от цветни реклами, нощем е чиста магия от неон и светлини.</p>
+          <a class="btn btn-cyan" href="https://www.gotokyo.org/en/spot/15/index.html" target="_blank" rel="noopener">Научи повече →</a>
+        </div>
+      </div>
+      <div class="card card-modern reveal">
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+          alt="Акихабара" loading="lazy">
+        <div class="card-body">
+          <h3 class="card-title">Акихабара</h3>
+          <p class="card-text">Меката на технологиите, гейминга и анимето. Многоетажни магазини с всякаква електроника, фигурки и манга стрип от пода до тавана. Ако го търсиш, то е тук – и в пет различни версии.</p>
+          <a class="btn btn-cyan" href="https://www.gotokyo.org/en/spot/21/index.html" target="_blank" rel="noopener">Научи повече →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Traditional Tokyo -->
+    <div class="reveal" style="margin-top:1rem;">
+      <span class="theme-label theme-traditional">⛩️ Традиционно Токио</span>
+    </div>
+    <div class="cards-grid">
+      <div class="card card-traditional reveal">
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80"
+          alt="Храмът Сенсо-джи" loading="lazy">
+        <div class="card-body">
+          <h3 class="card-title">Храмът Сенсо-джи</h3>
+          <p class="card-text">Най-старият и посещаван будистки храм в Токио, построен в 628 г. Масивната Каминаримон порта с гигантския червен фенер е едно от най-фотографираните места в Япония.</p>
+          <a class="btn btn-pink" href="https://www.senso-ji.jp/english/" target="_blank" rel="noopener">Научи повече →</a>
+        </div>
+      </div>
+      <div class="card card-traditional reveal">
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1549693578-d683be217e58?w=600&q=80"
+          alt="Императорският дворец" loading="lazy">
+        <div class="card-body">
+          <h3 class="card-title">Императорският дворец</h3>
+          <p class="card-text">Домът на японския императорски дом, заобиколен от вековни борови гори и традиционни мостове. Градините Higashi Gyoen са отворени за всички и са оаза на спокойствие в центъра на мегаполиса.</p>
+          <a class="btn btn-pink" href="https://www.kunaicho.go.jp/e-event/higashigyoen01.html" target="_blank" rel="noopener">Научи повече →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 3 – CULTURE & FOOD ═══ -->
+<section id="culture">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">// 文化と食</p>
+      <h2 class="section-title">Култура <span>&amp; Храна</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="culture-grid">
+
+      <!-- Food -->
+      <div class="reveal">
+        <h3 class="sub-title">🍜 Японска <span>Кухня</span></h3>
+        <div class="food-images">
+          <img class="food-img"
+            src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&q=80"
+            alt="Рамен" loading="lazy">
+          <img class="food-img"
+            src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&q=80"
+            alt="Суши" loading="lazy">
+        </div>
+        <p class="sub-text">
+          Японската кухня е философия, не само храна. <strong style="color:#fff">Рамен</strong> – димяща купа с наситен бульон, свинско чашу, яйце и нори – е душевна топлина в купа. <strong style="color:#fff">Суши</strong> пък е обратното: чисто, прецизно, минималистично. Двете ястия разказват цялата история на Япония в един обяд.
+        </p>
+        <button class="btn btn-pink" id="lunch-btn" onclick="generateLunch()">🎲 Генерирай идея за обяд</button>
+        <p id="lunch-result"></p>
+      </div>
+
+      <!-- Pop Culture -->
+      <div class="reveal">
+        <h3 class="sub-title">🌸 <span>Поп-Култура</span></h3>
+        <div class="pop-imgs">
+          <img class="pop-img"
+            src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=400&q=80"
+            alt="Аниме" loading="lazy">
+          <img class="pop-img"
+            src="https://images.unsplash.com/photo-1595433707802-6b2626ef1c91?w=400&q=80"
+            alt="Хараджуку мода" loading="lazy">
+        </div>
+        <p class="sub-text">
+          <strong style="color:#fff">Аниме и Манга</strong> са не просто забавление – те са японски износ, вдъхновяващ поколения по целия свят. Квартал <strong style="color:#fff">Харадзюку</span></strong> е живата сцена на японската улична мода: от Лолита рокли до Y2K визии, всяко събота улица Такешита се превръща в истинско ревю без подиум.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 4 – CONTACT ═══ -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">// お問い合わせ</p>
+      <h2 class="section-title">Свържи се <span>с Нас</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p>Имаш въпрос за Токио? Искаш да споделиш своя опит от града или просто да поговорим за Япония? <span class="highlight">Пиши ни</span> – отговаряме на всяко съобщение лично.</p>
+        <p style="font-size:0.85rem; color: var(--muted); line-height:1.8;">
+          東京都 · Япония<br>
+          <span style="color: var(--cyan)">info@tokyo-city.bg</span>
+        </p>
+      </div>
+      <div class="reveal">
+        <div class="form-group">
+          <label>Твоето Име</label>
+          <input type="text" id="f-name" placeholder="Ямamoto Иван">
+        </div>
+        <div class="form-group">
+          <label>Имейл адрес</label>
+          <input type="email" id="f-email" placeholder="ivan@example.com">
+        </div>
+        <div class="form-group">
+          <label>Твоето съобщение за Токио</label>
+          <textarea id="f-msg" placeholder="Разкажи ни за своите мечти за Япония..."></textarea>
+        </div>
+        <button class="btn btn-pink" id="send-btn" onclick="sendMessage()">Изпрати съобщението →</button>
+        <p class="success-msg" id="success-msg">✅ Благодарим ви! Съобщението е изпратено успешно!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p class="footer-logo">東京 TOKYO</p>
+  <p class="footer-tagline">Където бъдещето среща миналото · 2025</p>
+  <div class="social-links">
+    <a class="social-link" href="https://github.com" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+    <a class="social-link" href="https://instagram.com" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    </a>
+    <a class="social-link" href="https://youtube.com" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+  </div>
+  <p class="footer-copy">© 2025 Токио – Моят любим град. Направено с ❤️ и 抹茶.</p>
+</footer>
+
+<script>
+// ── REVEAL ON SCROLL ──
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// ── LUNCH GENERATOR ──
+const lunches = [
+  '🍜 Днес си избери: Лютив Рамен с яйце и нори!',
+  '🍣 Днес опитай: Свежо Суши Сьомга!',
+  '🍱 Днес се поглези с: Бенто кутия с терияки пиле!',
+  '🥟 Днес хапни: Хрупкави гьоза с соев сос!',
+  '🍛 Днес вкуси: Японско Карé с ориз!',
+  '🦑 Днес изненадай се с: Такояки топки с октопод!',
+  '🍡 Днес се освежи с: Матча Моти за десерт!',
+  '🍲 Днес затопли се с: Shabu-shabu горещ тиган!',
+];
+function generateLunch() {
+  const el = document.getElementById('lunch-result');
+  el.classList.remove('show');
+  setTimeout(() => {
+    el.textContent = lunches[Math.floor(Math.random() * lunches.length)];
+    el.classList.add('show');
+  }, 150);
+}
+
+// ── SEND MESSAGE ──
+function sendMessage() {
+  const btn = document.getElementById('send-btn');
+  const msg = document.getElementById('success-msg');
+  btn.textContent = '✅ Изпратено!';
+  btn.classList.add('sent');
+  msg.classList.add('show');
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Изпрати съобщението →';
+    btn.classList.remove('sent');
+    btn.disabled = false;
+    msg.classList.remove('show');
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-email').value = '';
+    document.getElementById('f-msg').value = '';
+  }, 4000);
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Токио – Моят любим град</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0e15;
+    --bg2: #12131f;
+    --card: #1a1b2e;
+    --pink: #ff007f;
+    --cyan: #00f0ff;
+    --green: #00ff88;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(13,14,21,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,240,255,0.15);
+  }
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2.2rem;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .btn-pink {
+    background: var(--pink);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255,0,127,0.4);
+  }
+  .btn-pink:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(255,0,127,0.7);
+  }
+  .btn-pink:active { transform: scale(0.97) translateY(2px); }
+
+  .btn-cyan {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    box-shadow: 0 0 10px rgba(0,240,255,0.2);
+  }
+  .btn-cyan:hover {
+    transform: scale(1.05);
+    background: rgba(0,240,255,0.08);
+    box-shadow: 0 0 30px rgba(0,240,255,0.5);
+  }
+  .btn-cyan:active { transform: scale(0.97) translateY(2px); }
+
+  /* ── FADE-IN ON SCROLL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ══════════════════════════════════
+     SECTION 1 – HERO
+  ══════════════════════════════════ */
+  #home {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.35) saturate(1.2);
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(13,14,21,0.3) 0%,
+      rgba(13,14,21,0.1) 40%,
+      rgba(13,14,21,0.9) 100%
+    );
+  }
+  /* Floating kanji strip */
+  .kanji-strip {
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    opacity: 0.18;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.6rem;
+    color: var(--cyan);
+    animation: floatKanji 8s ease-in-out infinite;
+  }
+  @keyframes floatKanji {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    50% { transform: translateY(-52%) translateX(-4px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 2rem;
+  }
+  .hero-eyebrow {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 5px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+  }
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .hero-title .line1 {
+    display: block;
+    color: #fff;
+  }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /* Glitch effect */
+  .hero-title::before,
+  .hero-title::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: inherit;
+    line-height: 1.1;
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: initial;
+  }
+  .hero-title::before {
+    color: var(--pink);
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+    animation: glitch1 4s infinite 1s;
+    left: -2px;
+  }
+  .hero-title::after {
+    color: var(--cyan);
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+    animation: glitch2 4s infinite 1s;
+    left: 2px;
+  }
+  @keyframes glitch1 {
+    0%, 90%, 100% { transform: translateX(0); opacity: 0; }
+    92% { transform: translateX(-3px); opacity: 0.8; }
+    94% { transform: translateX(3px); opacity: 0.8; }
+    96% { transform: translateX(0); opacity: 0; }
+  }
+  @keyframes glitch2 {
+    0%, 90%, 100% { transform: translateX(0); opacity: 0; }
+    93% { transform: translateX(3px); opacity: 0.7; }
+    95% { transform: translateX(-3px); opacity: 0.7; }
+    97% { transform: translateX(0); opacity: 0; }
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(232,232,240,0.8);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Scanline ambient */
+  .scanline {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ══════════════════════════════════
+     SECTION WRAPPER
+  ══════════════════════════════════ */
+  section { padding: 6rem 2rem; }
+  .section-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    color: var(--pink);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  .section-title span {
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .section-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    margin-bottom: 3rem;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* ══════════════════════════════════
+     SECTION 2 – ATTRACTIONS
+  ══════════════════════════════════ */
+  #attractions { background: var(--bg); }
+
+  .theme-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    padding: 0.35rem 1rem;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .theme-modern { color: var(--cyan); border: 1px solid rgba(0,240,255,0.4); }
+  .theme-traditional { color: var(--pink); border: 1px solid rgba(255,0,127,0.4); }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 50px rgba(0,240,255,0.12);
+  }
+  .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(1.1);
+  }
+  .card-body { padding: 1.4rem 1.5rem 1.8rem; }
+  .card-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+  .card-text {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+  }
+
+  /* ══════════════════════════════════
+     SECTION 3 – CULTURE & FOOD
+  ══════════════════════════════════ */
+  #culture { background: var(--bg2); }
+
+  .culture-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  @media (max-width: 768px) {
+    .culture-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-links { display: none; }
+    .kanji-strip { display: none; }
+  }
+
+  .food-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .food-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(255,0,127,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .food-img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px rgba(255,0,127,0.35);
+  }
+  .sub-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.8rem;
+  }
+  .sub-title span { color: var(--pink); }
+  .sub-text {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  #lunch-result {
+    margin-top: 1rem;
+    min-height: 2.5rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  #lunch-result.show { opacity: 1; }
+
+  .pop-imgs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .pop-img {
+    width: calc(50% - 0.5rem);
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(0,240,255,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .pop-img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px rgba(0,240,255,0.35);
+  }
+
+  /* ══════════════════════════════════
+     SECTION 4 – CONTACT
+  ══════════════════════════════════ */
+  #contact { background: var(--bg); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  @media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  .contact-info p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .contact-info .highlight { color: var(--cyan); }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    font-family: 'Orbitron', sans-serif;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0,240,255,0.12);
+  }
+  .form-group textarea { min-height: 130px; }
+
+  #send-btn {
+    width: 100%;
+    transition: background 0.4s, box-shadow 0.4s, transform 0.2s;
+  }
+  #send-btn.sent {
+    background: var(--green) !important;
+    box-shadow: 0 0 30px rgba(0,255,136,0.5) !important;
+    color: #000;
+  }
+  .success-msg {
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    color: var(--green);
+    display: none;
+  }
+  .success-msg.show { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    letter-spacing: 1px;
+  }
+  .social-links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
+  .social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: border-color 0.3s, color 0.3s, box-shadow 0.3s, transform 0.2s;
+  }
+  .social-link:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: 0 0 20px rgba(0,240,255,0.3);
+    transform: scale(1.1);
+  }
+  .footer-copy { font-size: 0.75rem; color: rgba(136,136,170,0.5); }
+
+  /* ── NEON BORDER ACCENT ON CARDS ── */
+  .card-modern { border-top: 2px solid var(--cyan); }
+  .card-traditional { border-top: 2px solid var(--pink); }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-logo">東京</div>
+  <ul class="nav-links">
+    <li><a href="#home">Начало</a></li>
+    <li><a href="#attractions">Забележителности</a></li>
+    <li><a href="#culture">Култура</a></li>
+    <li><a href="#contact">Контакти</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ SECTION 1 – HERO ═══ -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="scanline"></div>
+  <div class="kanji-strip" aria-hidden="true">
+    <span>東</span><span>京</span><span>都</span><span>夜</span>
+    <span>光</span><span>未</span><span>来</span><span>夢</span>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">// 日本 · 東京都 · 2025</p>
+    <h1 class="hero-title" data-text="Токио: Където бъдещето среща миналото">
+      <span class="line1">Токио:</span>
+      <span class="line2">Където бъдещето среща миналото</span>
+    </h1>
+    <p class="hero-desc">
+      Токио е метрополис, в който 37 милиона души живеят между неонови небостъргачи и хилядолетни храмове. Тук автоматите продават кафе на всеки ъгъл, а на метри от тях монаси четат сутрешна молитва. Магията на Токио е в тази невъзможна хармония – едновременно древен и от бъдещето.
+    </p>
+    <button class="btn btn-pink" onclick="document.getElementById('attractions').scrollIntoView({behavior:'smooth'})">
+      ⚡ Впусни се в приключението
+    </button>
+  </div>
+</section>
+
+<!-- ═══ SECTION 2 – ATTRACTIONS ═══ -->
+<section id="attractions">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">// 観光スポット</p>
+      <h2 class="section-title">Топ <span>Забележителности</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- Modern Tokyo -->
+    <div class="reveal">
+      <span class="theme-label theme-modern">⚡ Модерно Токио</span>
+    </div>
+    <div class="cards-grid">
+      <div class="card card-modern reveal">
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=600&q=80"
+          alt="Шибуя кръстовище" loading="lazy">
+        <div class="card-body">
+          <h3 class="card-title">Шибуя</h3>
+          <p class="card-text">Най-оживеното кръстовище в света – всеки път при зелена светлина хиляди хора пресичат едновременно в пет посоки. Денем е хаос от цветни реклами, нощем е чиста магия от неон и светлини.</p>
+          <a class="btn btn-cyan" href="https://www.gotokyo.org/en/spot/15/index.html" target="_blank" rel="noopener">Научи повече →</a>
+        </div>
+      </div>
+      <div class="card card-modern reveal">
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+          alt="Акихабара" loading="lazy">
+        <div class="card-body">
+          <h3 class="card-title">Акихабара</h3>
+          <p class="card-text">Меката на технологиите, гейминга и анимето. Многоетажни магазини с всякаква електроника, фигурки и манга стрип от пода до тавана. Ако го търсиш, то е тук – и в пет различни версии.</p>
+          <a class="btn btn-cyan" href="https://www.gotokyo.org/en/spot/21/index.html" target="_blank" rel="noopener">Научи повече →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Traditional Tokyo -->
+    <div class="reveal" style="margin-top:1rem;">
+      <span class="theme-label theme-traditional">⛩️ Традиционно Токио</span>
+    </div>
+    <div class="cards-grid">
+      <div class="card card-traditional reveal">
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80"
+          alt="Храмът Сенсо-джи" loading="lazy">
+        <div class="card-body">
+          <h3 class="card-title">Храмът Сенсо-джи</h3>
+          <p class="card-text">Най-старият и посещаван будистки храм в Токио, построен в 628 г. Масивната Каминаримон порта с гигантския червен фенер е едно от най-фотографираните места в Япония.</p>
+          <a class="btn btn-pink" href="https://www.senso-ji.jp/english/" target="_blank" rel="noopener">Научи повече →</a>
+        </div>
+      </div>
+      <div class="card card-traditional reveal">
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1549693578-d683be217e58?w=600&q=80"
+          alt="Императорският дворец" loading="lazy">
+        <div class="card-body">
+          <h3 class="card-title">Императорският дворец</h3>
+          <p class="card-text">Домът на японския императорски дом, заобиколен от вековни борови гори и традиционни мостове. Градините Higashi Gyoen са отворени за всички и са оаза на спокойствие в центъра на мегаполиса.</p>
+          <a class="btn btn-pink" href="https://www.kunaicho.go.jp/e-event/higashigyoen01.html" target="_blank" rel="noopener">Научи повече →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 3 – CULTURE & FOOD ═══ -->
+<section id="culture">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">// 文化と食</p>
+      <h2 class="section-title">Култура <span>&amp; Храна</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="culture-grid">
+
+      <!-- Food -->
+      <div class="reveal">
+        <h3 class="sub-title">🍜 Японска <span>Кухня</span></h3>
+        <div class="food-images">
+          <img class="food-img"
+            src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&q=80"
+            alt="Рамен" loading="lazy">
+          <img class="food-img"
+            src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&q=80"
+            alt="Суши" loading="lazy">
+        </div>
+        <p class="sub-text">
+          Японската кухня е философия, не само храна. <strong style="color:#fff">Рамен</strong> – димяща купа с наситен бульон, свинско чашу, яйце и нори – е душевна топлина в купа. <strong style="color:#fff">Суши</strong> пък е обратното: чисто, прецизно, минималистично. Двете ястия разказват цялата история на Япония в един обяд.
+        </p>
+        <button class="btn btn-pink" id="lunch-btn" onclick="generateLunch()">🎲 Генерирай идея за обяд</button>
+        <p id="lunch-result"></p>
+      </div>
+
+      <!-- Pop Culture -->
+      <div class="reveal">
+        <h3 class="sub-title">🌸 <span>Поп-Култура</span></h3>
+        <div class="pop-imgs">
+          <img class="pop-img"
+            src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=400&q=80"
+            alt="Аниме" loading="lazy">
+          <img class="pop-img"
+            src="https://images.unsplash.com/photo-1595433707802-6b2626ef1c91?w=400&q=80"
+            alt="Хараджуку мода" loading="lazy">
+        </div>
+        <p class="sub-text">
+          <strong style="color:#fff">Аниме и Манга</strong> са не просто забавление – те са японски износ, вдъхновяващ поколения по целия свят. Квартал <strong style="color:#fff">Харадзюку</span></strong> е живата сцена на японската улична мода: от Лолита рокли до Y2K визии, всяко събота улица Такешита се превръща в истинско ревю без подиум.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 4 – CONTACT ═══ -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">// お問い合わせ</p>
+      <h2 class="section-title">Свържи се <span>с Нас</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p>Имаш въпрос за Токио? Искаш да споделиш своя опит от града или просто да поговорим за Япония? <span class="highlight">Пиши ни</span> – отговаряме на всяко съобщение лично.</p>
+        <p style="font-size:0.85rem; color: var(--muted); line-height:1.8;">
+          東京都 · Япония<br>
+          <span style="color: var(--cyan)">info@tokyo-city.bg</span>
+        </p>
+      </div>
+      <div class="reveal">
+        <div class="form-group">
+          <label>Твоето Име</label>
+          <input type="text" id="f-name" placeholder="Ямamoto Иван">
+        </div>
+        <div class="form-group">
+          <label>Имейл адрес</label>
+          <input type="email" id="f-email" placeholder="ivan@example.com">
+        </div>
+        <div class="form-group">
+          <label>Твоето съобщение за Токио</label>
+          <textarea id="f-msg" placeholder="Разкажи ни за своите мечти за Япония..."></textarea>
+        </div>
+        <button class="btn btn-pink" id="send-btn" onclick="sendMessage()">Изпрати съобщението →</button>
+        <p class="success-msg" id="success-msg">✅ Благодарим ви! Съобщението е изпратено успешно!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p class="footer-logo">東京 TOKYO</p>
+  <p class="footer-tagline">Където бъдещето среща миналото · 2025</p>
+  <div class="social-links">
+    <a class="social-link" href="https://github.com" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+    <a class="social-link" href="https://instagram.com" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    </a>
+    <a class="social-link" href="https://youtube.com" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+  </div>
+  <p class="footer-copy">© 2025 Токио – Моят любим град. Направено с ❤️ и 抹茶.</p>
+</footer>
+
+<script>
+// ── REVEAL ON SCROLL ──
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// ── LUNCH GENERATOR ──
+const lunches = [
+  '🍜 Днес си избери: Лютив Рамен с яйце и нори!',
+  '🍣 Днес опитай: Свежо Суши Сьомга!',
+  '🍱 Днес се поглези с: Бенто кутия с терияки пиле!',
+  '🥟 Днес хапни: Хрупкави гьоза с соев сос!',
+  '🍛 Днес вкуси: Японско Карé с ориз!',
+  '🦑 Днес изненадай се с: Такояки топки с октопод!',
+  '🍡 Днес се освежи с: Матча Моти за десерт!',
+  '🍲 Днес затопли се с: Shabu-shabu горещ тиган!',
+];
+function generateLunch() {
+  const el = document.getElementById('lunch-result');
+  el.classList.remove('show');
+  setTimeout(() => {
+    el.textContent = lunches[Math.floor(Math.random() * lunches.length)];
+    el.classList.add('show');
+  }, 150);
+}
+
+// ── SEND MESSAGE ──
+function sendMessage() {
+  const btn = document.getElementById('send-btn');
+  const msg = document.getElementById('success-msg');
+  btn.textContent = '✅ Изпратено!';
+  btn.classList.add('sent');
+  msg.classList.add('show');
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Изпрати съобщението →';
+    btn.classList.remove('sent');
+    btn.disabled = false;
+    msg.classList.remove('show');
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-email').value = '';
+    document.getElementById('f-msg').value = '';
+  }, 4000);
+}
+</script>
+</body>
+</html>
